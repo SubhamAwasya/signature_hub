@@ -102,12 +102,31 @@
         })
         .join("");
 
-      return `
-        <section class="menu-section" id="section-${escapeHtml(cat.id)}">
+      const bannerHtml = cat.image
+        ? `
+          <div class="section-banner">
+            <img
+              src="${escapeHtml(cat.image)}"
+              alt="${escapeHtml(cat.label)}"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="section-banner-overlay">
+              <h2 class="section-title">${escapeHtml(cat.label)}</h2>
+              <span class="section-subtitle">${escapeHtml(cat.subtitle)}</span>
+            </div>
+          </div>
+        `
+        : `
           <div class="section-header">
             <h2 class="section-title">${escapeHtml(cat.label)}</h2>
             <span class="section-subtitle">${escapeHtml(cat.subtitle)}</span>
           </div>
+        `;
+
+      return `
+        <section class="menu-section" id="section-${escapeHtml(cat.id)}">
+          ${bannerHtml}
           <div class="menu-grid">
             ${cardsHtml}
           </div>

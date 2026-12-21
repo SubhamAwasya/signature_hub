@@ -10,21 +10,29 @@ const MENU_CATEGORIES = [
     id: "pour-house",
     label: "Pour House",
     subtitle: "Signatures, Cocktails & Coolers",
+    image:
+      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "snacks",
     label: "Snacks",
     subtitle: "Bar Bites & Starters",
+    image:
+      "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "food",
     label: "Food",
     subtitle: "Mains, Breads & Comfort Plates",
+    image:
+      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80",
   },
   {
     id: "tea-coffee",
     label: "Tea & Coffee",
     subtitle: "Hot Brews & Cold Classics",
+    image:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
