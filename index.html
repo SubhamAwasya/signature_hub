@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0c0a" />
+  <title>Signature HUB — Pour House &amp; Restaurant | Menu</title>
+  <meta name="description" content="Explore the digital menu of Signature HUB — Pour House & Restaurant. Cocktails, mocktails, snacks, food, tea & coffee." />
+
+  <!-- Fonts matching the storefront signage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient warm-light glow echoing the storefront lights -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Brand Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="29" stroke-opacity="0.9" />
+            <path d="M22 18h20l-2.5 8.5a7.5 7.5 0 0 1-15 0L22 18z" fill="currentColor" fill-opacity="0.08" />
+            <path d="M24 18c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5" />
+            <text x="32" y="45" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" fill="currentColor" stroke="none">S</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">
+            <span class="script-word">Signature</span>
+            <span class="brand-divider" aria-hidden="true">|</span>
+            <span class="hub-word">HUB</span>
+          </h1>
+          <p class="brand-tagline">Pour House &amp; Restaurant</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="legend-item"><span class="diet-badge veg" aria-hidden="true"></span> Veg</span>
+        <span class="legend-item"><span class="diet-badge non-veg" aria-hidden="true"></span> Non-Veg</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation & Filters -->
+  <nav class="menu-controls" aria-label="Menu categories and filters">
+    <div class="container">
+      <!-- Category Pills -->
+      <div class="category-tabs" id="categoryTabs" role="tablist">
+        <!-- Populated by app.js -->
+      </div>
+
+      <!-- Search + Dietary Filter -->
+      <div class="filter-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search drinks, snacks, food..."
+            aria-label="Search menu items"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="diet-toggle" role="group" aria-label="Filter by diet">
+          <button type="button" class="diet-btn active" data-diet="all">All</button>
+          <button type="button" class="diet-btn" data-diet="veg">
+            <span class="diet-badge veg" aria-hidden="true"></span> Veg
+          </button>
+          <button type="button" class="diet-btn" data-diet="non-veg">
+            <span class="diet-badge non-veg" aria-hidden="true"></span> Non-Veg
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Menu Content -->
+  <main class="container menu-main" id="menuContainer" aria-live="polite">
+    <!-- Rendered dynamically by app.js from menu-data.js -->
+  </main>
+
+  <!-- Empty State -->
+  <section class="container empty-state hidden" id="emptyState">
+    <p class="empty-title">No items found</p>
+    <p class="empty-subtitle">Try clearing your search or switching category filters.</p>
+    <button type="button" class="reset-btn" id="resetFiltersBtn">Reset Filters</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Signature HUB &middot; Pour House &amp; Restaurant</p>
+      <p class="footer-note">
+        View-only digital menu. Prices are in INR (&#8377;) and exclusive of applicable taxes.
+        Please ask our staff for today&rsquo;s specials or allergen information.
+      </p>
+      <p class="footer-note">Drink responsibly. Please inform us of any allergies before ordering with your server.</p>
+      <a href="#top" class="back-to-top" aria-label="Back to top">
+        &#8593; Back to top
+      </a>
+    </div>
+  </footer>
+
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
