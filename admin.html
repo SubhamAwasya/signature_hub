@@ -4,33 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0d0c0a" />
-  <title>Menu Editor — Signature HUB</title>
+  <title>Menu Manager — Signature HUB</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
   <style>
     .admin-wrap {
       position: relative;
       z-index: 1;
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 24px 16px 80px;
+      padding: 20px 16px 110px;
     }
 
-    .admin-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
+    .hidden { display: none !important; }
 
+    /* Auth Card */
     .auth-box {
-      max-width: 480px;
-      margin: 48px auto;
-      border-color: var(--border-gold);
+      max-width: 440px;
+      margin: 56px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 28px 22px;
+      text-align: center;
     }
 
     .auth-box h1 {
@@ -43,10 +43,234 @@
     .auth-box p {
       color: var(--text-muted);
       font-size: 0.88rem;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       line-height: 1.5;
     }
 
+    .auth-box form { text-align: left; }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .top-title h1 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .top-title span {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--border-gold); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #110f0a;
+    }
+
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-danger {
+      color: #ff8585;
+      border-color: rgba(201, 59, 59, 0.35);
+      background: rgba(201, 59, 59, 0.08);
+    }
+
+    .btn-danger:hover:not(:disabled) { background: rgba(201, 59, 59, 0.18); }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Status banner */
+    .status-bar {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .status-bar.ok {
+      border-color: rgba(46, 158, 75, 0.45);
+      background: rgba(46, 158, 75, 0.12);
+      color: #a9e5b8;
+    }
+    .status-bar.err {
+      border-color: rgba(201, 59, 59, 0.45);
+      background: rgba(201, 59, 59, 0.12);
+      color: #ffb0b0;
+    }
+    .status-bar a { color: var(--gold); font-weight: 600; }
+
+    /* Switch tabs */
+    .segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .segment button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .segment button.active {
+      background: var(--bg-card-hover);
+      color: var(--gold);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Search & Add row */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar .search-box { flex: 1; }
+
+    /* Compact List Rows */
+    .item-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item-row:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-gold);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .row-left .diet-badge { margin-top: 4px; }
+
+    .row-info { min-width: 0; }
+
+    .row-name {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .row-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .row-price {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .edit-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+    }
+
+    .cat-thumb {
+      width: 56px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Form Fields */
     .field {
       display: flex;
       flex-direction: column;
@@ -55,7 +279,7 @@
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -71,26 +295,21 @@
       border-radius: var(--radius-sm);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 0.9rem;
-      padding: 10px 12px;
+      font-size: 0.95rem;
+      padding: 11px 12px;
       outline: none;
     }
 
     .field input:focus,
     .field select:focus,
-    .field textarea:focus {
-      border-color: var(--border-gold);
-    }
+    .field textarea:focus { border-color: var(--border-gold); }
 
-    .field textarea {
-      resize: vertical;
-      min-height: 64px;
-    }
+    .field textarea { resize: vertical; min-height: 70px; }
 
-    .field-row {
+    .field-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .check-row {
@@ -103,146 +322,121 @@
       cursor: pointer;
     }
 
-    .btn {
+    /* Big Diet Buttons */
+    .diet-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .diet-choice button {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
-      color: var(--text);
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--border-gold);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #110f0a;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    .btn-danger {
-      color: #ff7c7c;
-      border-color: rgba(201, 59, 59, 0.35);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: rgba(201, 59, 59, 0.15);
-    }
-
-    .admin-topbar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .admin-topbar h1 {
-      font-family: var(--font-serif);
-      font-size: 1.75rem;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-
-    .admin-topbar .sub {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
+      cursor: pointer;
     }
 
-    .status-bar {
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-    }
-
-    .status-bar.ok {
-      border-color: rgba(46, 158, 75, 0.45);
-      background: rgba(46, 158, 75, 0.12);
+    .diet-choice button.active.veg-opt {
+      border-color: var(--veg);
+      background: rgba(46, 158, 75, 0.14);
       color: #a9e5b8;
     }
 
-    .status-bar.err {
-      border-color: rgba(201, 59, 59, 0.45);
-      background: rgba(201, 59, 59, 0.12);
+    .diet-choice button.active.nonveg-opt {
+      border-color: var(--non-veg);
+      background: rgba(201, 59, 59, 0.14);
       color: #ffb0b0;
     }
 
-    .status-bar a {
+    /* Quick tag chips */
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--border-gold);
       color: var(--gold);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    .mode-tabs {
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
     }
 
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; }
     }
 
-    .editor-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #161410;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
-    .editor-item-head {
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
-    .editor-item-title {
-      font-weight: 600;
-      font-size: 0.96rem;
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--gold);
+    }
+
+    .modal-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .banner-preview {
       width: 100%;
-      height: 110px;
+      height: 120px;
       object-fit: cover;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -250,31 +444,30 @@
       margin-top: 6px;
     }
 
+    /* Bottom Publish Bar */
     .publish-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(12, 11, 9, 0.95);
+      background: rgba(12, 11, 9, 0.96);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-gold);
       padding: 12px 16px;
     }
 
     .publish-bar-inner {
-      max-width: 960px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .publish-hint {
-      font-size: 0.82rem;
+    .publish-status {
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
@@ -291,89 +484,177 @@
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <div class="admin-wrap">
+  <main class="admin-wrap">
     <!-- Unlock Screen -->
-    <section class="admin-card auth-box" id="authView">
-      <h1>Signature HUB Editor</h1>
-      <p>
-        Enter your GitHub Fine-grained Personal Access Token (scoped to
-        <strong>SubhamAwasya/signature_hub</strong> with <strong>Contents: Read &amp; Write</strong>).
-        Nothing is stored in the repo code.
-      </p>
+    <section class="auth-box" id="authView">
+      <h1>Menu Manager</h1>
+      <p>Paste your GitHub token to edit the <strong>Signature HUB</strong> menu.</p>
 
       <div id="authStatus" class="status-bar err hidden"></div>
 
       <form id="authForm">
         <div class="field">
-          <label for="tokenInput">GitHub Personal Access Token</label>
-          <input
-            id="tokenInput"
-            type="password"
-            placeholder="github_pat_..."
-            required
-            autocomplete="off"
-          />
+          <label for="tokenInput">GitHub Access Token</label>
+          <input id="tokenInput" type="password" placeholder="github_pat_..." required autocomplete="off" />
         </div>
-
         <label class="check-row">
-          <input type="checkbox" id="rememberToken" />
-          Remember token on this device (localStorage)
+          <input type="checkbox" id="rememberToken" checked />
+          Keep me signed in on this device
         </label>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;" id="unlockBtn">
-          Unlock Menu Editor
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;" id="unlockBtn">
+          Open Menu Editor
         </button>
       </form>
     </section>
 
-    <!-- Editor Screen -->
+    <!-- Main Editor -->
     <section id="editorView" class="hidden">
-      <div class="admin-topbar">
-        <div>
-          <h1>Signature HUB — Menu Editor</h1>
-          <div class="sub">Direct GitHub publish to <code>SubhamAwasya/signature_hub</code> (<code>main</code>)</div>
+      <div class="top-bar">
+        <div class="top-title">
+          <h1>Menu Manager</h1>
+          <span>Tap any item to edit price, name, or details</span>
         </div>
-        <div class="topbar-actions">
-          <a href="./" class="btn" style="text-decoration: none;">View Live Menu</a>
-          <button type="button" class="btn" id="reloadBtn">Reload</button>
-          <button type="button" class="btn btn-danger" id="logoutBtn">Lock</button>
+        <div class="top-actions">
+          <a href="./" class="btn btn-sm">View Menu</a>
+          <button type="button" class="btn btn-sm btn-danger" id="logoutBtn">Lock</button>
         </div>
       </div>
 
       <div id="editorStatus" class="status-bar hidden"></div>
 
-      <div class="mode-tabs">
-        <button type="button" class="tab-btn active" id="tabItems">Menu Items</button>
-        <button type="button" class="tab-btn" id="tabCategories">Categories &amp; Images</button>
+      <div class="segment">
+        <button type="button" class="active" id="tabItems">Menu Items</button>
+        <button type="button" id="tabCategories">Categories &amp; Banners</button>
       </div>
 
-      <!-- Menu Items Panel -->
+      <!-- Items View -->
       <div id="itemsPanel">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-          <div class="category-tabs" id="adminCategoryFilter" style="padding-bottom:0;"></div>
-          <button type="button" class="btn btn-primary" id="addItemBtn">+ Add Item</button>
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="itemSearch" placeholder="Find an item (e.g. Paneer, Mojito)..." autocomplete="off" />
+          </div>
+          <button type="button" class="btn btn-primary" id="addItemBtn">+ Add</button>
         </div>
-        <div class="item-list" id="itemList"></div>
+
+        <div class="category-tabs" id="catFilterTabs"></div>
+        <div class="item-rows" id="itemList"></div>
       </div>
 
-      <!-- Categories Panel -->
+      <!-- Categories View -->
       <div id="categoriesPanel" class="hidden">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
           <button type="button" class="btn btn-primary" id="addCategoryBtn">+ Add Category</button>
         </div>
-        <div class="item-list" id="categoryList"></div>
+        <div class="item-rows" id="categoryList"></div>
       </div>
 
-      <!-- Fixed Publish Bar -->
+      <!-- Bottom Publish Bar -->
       <div class="publish-bar">
         <div class="publish-bar-inner">
-          <div class="publish-hint" id="dirtyIndicator">No unsaved changes</div>
+          <div class="publish-status" id="dirtyIndicator">No unsaved changes</div>
           <button type="button" class="btn btn-primary" id="publishBtn" disabled>
-            Save &amp; Publish to GitHub
+            Save &amp; Publish
           </button>
         </div>
       </div>
     </section>
+  </main>
+
+  <!-- Item Edit Modal -->
+  <div class="modal-backdrop hidden" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="itemModalTitle">Edit Item</h2>
+        <button type="button" class="btn btn-sm" id="closeItemModal">Close</button>
+      </div>
+
+      <form id="itemForm">
+        <div class="field">
+          <label for="fName">Item Name</label>
+          <input id="fName" type="text" placeholder="e.g. Crispy Paneer Chilli" required />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="fPrice">Price (&#8377;)</label>
+            <input id="fPrice" type="number" min="0" step="1" placeholder="280" required />
+          </div>
+          <div class="field">
+            <label for="fCategory">Category</label>
+            <select id="fCategory" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Type</label>
+          <div class="diet-choice">
+            <button type="button" class="veg-opt active" data-diet="veg">
+              <span class="diet-badge veg"></span> Veg
+            </button>
+            <button type="button" class="nonveg-opt" data-diet="non-veg">
+              <span class="diet-badge non-veg"></span> Non-Veg
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fDesc">Short Description</label>
+          <textarea id="fDesc" placeholder="Ingredients or short description..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="fTag">Badge / Tag (optional)</label>
+          <input id="fTag" type="text" placeholder="Leave blank for none" />
+          <div class="tag-chips">
+            <button type="button" class="chip" data-tag="Signature">Signature</button>
+            <button type="button" class="chip" data-tag="Bestseller">Bestseller</button>
+            <button type="button" class="chip" data-tag="New">New</button>
+            <button type="button" class="chip" data-tag="Spicy">Spicy</button>
+            <button type="button" class="chip" data-tag="">Clear</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteItemBtn">Delete</button>
+          <button type="submit" class="btn btn-primary" style="min-width: 120px;">Done</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Edit Modal -->
+  <div class="modal-backdrop hidden" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="catModalTitle">Edit Category</h2>
+        <button type="button" class="btn btn-sm" id="closeCatModal">Close</button>
+      </div>
+
+      <form id="catForm">
+        <div class="field">
+          <label for="cLabel">Category Name</label>
+          <input id="cLabel" type="text" placeholder="e.g. Pour House" required />
+        </div>
+        <div class="field">
+          <label for="cSubtitle">Subtitle</label>
+          <input id="cSubtitle" type="text" placeholder="e.g. Cocktails & Coolers" />
+        </div>
+        <div class="field">
+          <label for="cImage">Banner Image Link (URL)</label>
+          <input id="cImage" type="url" placeholder="https://..." />
+          <img id="cPreview" class="banner-preview hidden" alt="Banner preview" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="deleteCatBtn">Delete</button>
+          <button type="submit" class="btn btn-primary" style="min-width: 120px;">Done</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -391,30 +672,22 @@
       let categories = [];
       let items = [];
       let activeFilter = "all";
-      let isDirty = false;
+      let searchText = "";
+      let changeCount = 0;
 
-      const authView = document.getElementById("authView");
-      const editorView = document.getElementById("editorView");
-      const authForm = document.getElementById("authForm");
-      const tokenInput = document.getElementById("tokenInput");
-      const rememberToken = document.getElementById("rememberToken");
-      const authStatus = document.getElementById("authStatus");
-      const unlockBtn = document.getElementById("unlockBtn");
+      let editingItemIndex = -1;
+      let editingDiet = "veg";
+      let editingCatIndex = -1;
 
-      const editorStatus = document.getElementById("editorStatus");
-      const reloadBtn = document.getElementById("reloadBtn");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const tabItems = document.getElementById("tabItems");
-      const tabCategories = document.getElementById("tabCategories");
-      const itemsPanel = document.getElementById("itemsPanel");
-      const categoriesPanel = document.getElementById("categoriesPanel");
-      const adminCategoryFilter = document.getElementById("adminCategoryFilter");
-      const itemList = document.getElementById("itemList");
-      const categoryList = document.getElementById("categoryList");
-      const addItemBtn = document.getElementById("addItemBtn");
-      const addCategoryBtn = document.getElementById("addCategoryBtn");
-      const publishBtn = document.getElementById("publishBtn");
-      const dirtyIndicator = document.getElementById("dirtyIndicator");
+      const $ = (id) => document.getElementById(id);
+      const authView = $("authView");
+      const editorView = $("editorView");
+      const authStatus = $("authStatus");
+      const editorStatus = $("editorStatus");
+      const itemModal = $("itemModal");
+      const catModal = $("catModal");
+      const publishBtn = $("publishBtn");
+      const dirtyIndicator = $("dirtyIndicator");
 
       function showStatus(el, html, type) {
         el.innerHTML = html;
@@ -426,62 +699,46 @@
         el.classList.add("hidden");
       }
 
-      function setDirty(dirty) {
-        isDirty = dirty;
-        publishBtn.disabled = !dirty;
-        dirtyIndicator.innerHTML = dirty
-          ? '<span class="dirty-dot"></span>Unsaved changes — click Save &amp; Publish to go live'
-          : "All changes published";
+      function markChanged(reset) {
+        changeCount = reset ? 0 : changeCount + 1;
+        publishBtn.disabled = changeCount === 0;
+        if (changeCount === 0) {
+          dirtyIndicator.textContent = "No unsaved changes";
+        } else {
+          dirtyIndicator.innerHTML = `<span class="dirty-dot"></span><strong>${changeCount}</strong> unsaved change${changeCount === 1 ? "" : "s"}`;
+        }
+      }
+
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let binary = "";
-        for (let i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
-        }
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
         return btoa(binary);
       }
 
       function base64ToUtf8(b64) {
         const binary = atob(b64.replace(/\s/g, ""));
         const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
-        }
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
         return new TextDecoder().decode(bytes);
       }
 
-      function escapeAttr(val) {
-        return String(val ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-      }
-
       function parseMenuData(source) {
-        const fn = new Function(
-          `${source}\nreturn { MENU_CATEGORIES, MENU_ITEMS };`
-        );
-        const result = fn();
-        if (!Array.isArray(result.MENU_CATEGORIES) || !Array.isArray(result.MENU_ITEMS)) {
-          throw new Error("menu-data.js does not export valid MENU_CATEGORIES / MENU_ITEMS.");
-        }
+        const result = new Function(`${source}\nreturn { MENU_CATEGORIES, MENU_ITEMS };`)();
         return result;
       }
 
       function serializeMenuData() {
-        const header = `/**
- * Signature HUB — Editable Menu Data
- *
- * Edit item names, descriptions, prices (in INR), veg/non-veg status,
- * and optional tags right here or via /admin.html.
- */
-
-`;
         return (
-          header +
+          `/**\n * Signature HUB — Editable Menu Data\n * Managed via /admin.html\n */\n\n` +
           `const MENU_CATEGORIES = ${JSON.stringify(categories, null, 2)};\n\n` +
           `const MENU_ITEMS = ${JSON.stringify(items, null, 2)};\n`
         );
@@ -490,34 +747,27 @@
       async function fetchMenuFile() {
         const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}&_=${Date.now()}`;
         const res = await fetch(url, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-          },
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
         });
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
-          throw new Error(err.message || `GitHub API error (${res.status})`);
+          throw new Error(err.message || `GitHub error (${res.status})`);
         }
         const data = await res.json();
         fileSha = data.sha;
-        const source = base64ToUtf8(data.content);
-        const parsed = parseMenuData(source);
+        const parsed = parseMenuData(base64ToUtf8(data.content));
         categories = JSON.parse(JSON.stringify(parsed.MENU_CATEGORIES));
         items = JSON.parse(JSON.stringify(parsed.MENU_ITEMS));
-        setDirty(false);
+        markChanged(true);
         renderAll();
       }
 
-      async function publishMenuFile() {
+      async function publishMenu() {
         publishBtn.disabled = true;
         publishBtn.textContent = "Publishing...";
         hideStatus(editorStatus);
-
         try {
-          const content = serializeMenuData();
-          const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-          const res = await fetch(url, {
+          const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`, {
             method: "PUT",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -525,250 +775,301 @@
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              message: `Update menu via admin panel (${new Date().toLocaleDateString("en-IN")})`,
-              content: utf8ToBase64(content),
+              message: `Update menu (${new Date().toLocaleDateString("en-IN")})`,
+              content: utf8ToBase64(serializeMenuData()),
               sha: fileSha,
               branch: BRANCH,
             }),
           });
-
           const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            throw new Error(data.message || `Publish failed (${res.status})`);
-          }
-
+          if (!res.ok) throw new Error(data.message || `Publish failed (${res.status})`);
           fileSha = data.content.sha;
-          setDirty(false);
-          const commitUrl = data.commit?.html_url;
+          markChanged(true);
           showStatus(
             editorStatus,
-            `Published! GitHub Pages will update your live menu in ~30–60 seconds.${
-              commitUrl ? ` <a href="${commitUrl}" target="_blank" rel="noopener">View commit</a>` : ""
-            }`,
+            `Saved! Your live menu will update in about 30–60 seconds. <a href="./" target="_blank" rel="noopener">Open menu</a>`,
             "ok"
           );
         } catch (err) {
-          setDirty(true);
-          showStatus(editorStatus, `Publish error: ${escapeAttr(err.message)}`, "err");
+          publishBtn.disabled = false;
+          showStatus(editorStatus, `Could not save: ${escapeHtml(err.message)}`, "err");
         } finally {
-          publishBtn.textContent = "Save & Publish to GitHub";
-          publishBtn.disabled = !isDirty;
+          publishBtn.textContent = "Save & Publish";
         }
       }
 
-      function renderCategoryFilter() {
-        const allBtn = `<button type="button" class="tab-btn ${
-          activeFilter === "all" ? "active" : ""
-        }" data-cat="all">All (${items.length})</button>`;
+      function getCategoryLabel(id) {
+        return categories.find((c) => c.id === id)?.label || id;
+      }
 
-        const catBtns = categories
-          .map((cat) => {
+      function renderCatFilterTabs() {
+        const tabs = [
+          `<button type="button" class="tab-btn ${activeFilter === "all" ? "active" : ""}" data-cat="all">All (${items.length})</button>`,
+          ...categories.map((cat) => {
             const count = items.filter((i) => i.category === cat.id).length;
-            return `<button type="button" class="tab-btn ${
-              activeFilter === cat.id ? "active" : ""
-            }" data-cat="${escapeAttr(cat.id)}">${escapeAttr(cat.label)} (${count})</button>`;
-          })
-          .join("");
-
-        adminCategoryFilter.innerHTML = allBtn + catBtns;
-        adminCategoryFilter.querySelectorAll(".tab-btn").forEach((btn) => {
+            return `<button type="button" class="tab-btn ${activeFilter === cat.id ? "active" : ""}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)} (${count})</button>`;
+          }),
+        ];
+        const el = $("catFilterTabs");
+        el.innerHTML = tabs.join("");
+        el.querySelectorAll(".tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             activeFilter = btn.dataset.cat;
-            renderCategoryFilter();
-            renderItems();
+            renderCatFilterTabs();
+            renderItemList();
           });
         });
       }
 
-      function renderItems() {
-        const catOptions = (selected) =>
-          categories
-            .map(
-              (c) =>
-                `<option value="${escapeAttr(c.id)}" ${
-                  c.id === selected ? "selected" : ""
-                }>${escapeAttr(c.label)}</option>`
-            )
-            .join("");
-
-        const html = items
-          .map((item, idx) => {
-            if (activeFilter !== "all" && item.category !== activeFilter) return "";
-            const badgeClass = item.diet === "non-veg" ? "non-veg" : "veg";
+      function renderItemList() {
+        const q = searchText.trim().toLowerCase();
+        const rows = items
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            if (activeFilter !== "all" && item.category !== activeFilter) return false;
+            if (q && !`${item.name} ${item.description} ${item.tag || ""}`.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .map(({ item, idx }) => {
+            const badge = item.diet === "non-veg" ? "non-veg" : "veg";
+            const meta = [getCategoryLabel(item.category), item.tag].filter(Boolean).join(" · ");
             return `
-              <div class="editor-item" data-index="${idx}">
-                <div class="editor-item-head">
-                  <div class="editor-item-title">
-                    <span class="diet-badge ${badgeClass}"></span>
-                    <span>${escapeAttr(item.name || "New Item")}</span>
-                  </div>
-                  <button type="button" class="btn btn-danger" data-action="delete-item" data-index="${idx}">
-                    Delete
-                  </button>
-                </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label>Name</label>
-                    <input type="text" data-field="name" data-index="${idx}" value="${escapeAttr(item.name)}" />
-                  </div>
-                  <div class="field">
-                    <label>Price (&#8377;)</label>
-                    <input type="number" min="0" step="1" data-field="price" data-index="${idx}" value="${escapeAttr(item.price)}" />
+              <button type="button" class="item-row" data-edit-item="${idx}">
+                <div class="row-left">
+                  <span class="diet-badge ${badge}"></span>
+                  <div class="row-info">
+                    <div class="row-name">${escapeHtml(item.name)}</div>
+                    <div class="row-meta">${escapeHtml(meta)}</div>
                   </div>
                 </div>
-                <div class="field">
-                  <label>Description</label>
-                  <textarea data-field="description" data-index="${idx}">${escapeAttr(item.description)}</textarea>
+                <div class="row-right">
+                  <span class="row-price">&#8377;${escapeHtml(item.price)}</span>
+                  <span class="edit-pill">Edit</span>
                 </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label>Category</label>
-                    <select data-field="category" data-index="${idx}">
-                      ${catOptions(item.category)}
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label>Diet</label>
-                    <select data-field="diet" data-index="${idx}">
-                      <option value="veg" ${item.diet === "veg" ? "selected" : ""}>Veg</option>
-                      <option value="non-veg" ${item.diet === "non-veg" ? "selected" : ""}>Non-Veg</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label>Tag (optional)</label>
-                    <input type="text" data-field="tag" data-index="${idx}" placeholder="e.g. Signature, Bestseller" value="${escapeAttr(item.tag || "")}" />
+              </button>
+            `;
+          });
+
+        const list = $("itemList");
+        list.innerHTML = rows.length
+          ? rows.join("")
+          : `<div style="text-align:center;color:var(--text-muted);padding:32px 12px;">No items found. Tap <strong>+ Add</strong> to create one.</div>`;
+
+        list.querySelectorAll("[data-edit-item]").forEach((btn) => {
+          btn.addEventListener("click", () => openItemModal(Number(btn.dataset.editItem)));
+        });
+      }
+
+      function renderCategoryList() {
+        const list = $("categoryList");
+        list.innerHTML = categories
+          .map((cat, idx) => {
+            const count = items.filter((i) => i.category === cat.id).length;
+            const thumb = cat.image
+              ? `<img class="cat-thumb" src="${escapeHtml(cat.image)}" alt="" />`
+              : `<div class="cat-thumb"></div>`;
+            return `
+              <button type="button" class="item-row" data-edit-cat="${idx}">
+                <div class="row-left" style="align-items:center;">
+                  ${thumb}
+                  <div class="row-info">
+                    <div class="row-name">${escapeHtml(cat.label)}</div>
+                    <div class="row-meta">${count} item${count === 1 ? "" : "s"}${cat.subtitle ? " · " + escapeHtml(cat.subtitle) : ""}</div>
                   </div>
                 </div>
-              </div>
+                <span class="edit-pill">Edit</span>
+              </button>
             `;
           })
           .join("");
 
-        itemList.innerHTML = html || `<div class="admin-card" style="text-align:center;color:var(--text-muted);">No items in this category yet. Click <strong>+ Add Item</strong>.</div>`;
-
-        itemList.querySelectorAll("input, select, textarea").forEach((el) => {
-          el.addEventListener("input", () => {
-            const idx = Number(el.dataset.index);
-            const field = el.dataset.field;
-            if (!items[idx]) return;
-            if (field === "price") {
-              items[idx][field] = Number(el.value) || 0;
-            } else if (field === "tag") {
-              if (el.value.trim()) items[idx].tag = el.value.trim();
-              else delete items[idx].tag;
-            } else {
-              items[idx][field] = el.value;
-            }
-            setDirty(true);
-            if (field === "name" || field === "diet") {
-              const card = el.closest(".editor-item");
-              const titleSpan = card.querySelector(".editor-item-title span:last-child");
-              const badge = card.querySelector(".diet-badge");
-              if (titleSpan) titleSpan.textContent = items[idx].name || "New Item";
-              if (badge) badge.className = `diet-badge ${items[idx].diet === "non-veg" ? "non-veg" : "veg"}`;
-            }
-            if (field === "category") renderCategoryFilter();
-          });
-        });
-
-        itemList.querySelectorAll('[data-action="delete-item"]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.index);
-            const name = items[idx]?.name || "this item";
-            if (!confirm(`Delete "${name}"?`)) return;
-            items.splice(idx, 1);
-            setDirty(true);
-            renderCategoryFilter();
-            renderItems();
-          });
-        });
-      }
-
-      function renderCategories() {
-        categoryList.innerHTML = categories
-          .map(
-            (cat, idx) => `
-              <div class="editor-item" data-cat-index="${idx}">
-                <div class="editor-item-head">
-                  <div class="editor-item-title">${escapeAttr(cat.label || "New Category")}</div>
-                  <button type="button" class="btn btn-danger" data-action="delete-cat" data-index="${idx}">
-                    Delete
-                  </button>
-                </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label>Category Label</label>
-                    <input type="text" data-cat-field="label" data-index="${idx}" value="${escapeAttr(cat.label)}" />
-                  </div>
-                  <div class="field">
-                    <label>Subtitle</label>
-                    <input type="text" data-cat-field="subtitle" data-index="${idx}" value="${escapeAttr(cat.subtitle || "")}" />
-                  </div>
-                </div>
-                <div class="field">
-                  <label>Banner Image URL</label>
-                  <input type="url" data-cat-field="image" data-index="${idx}" placeholder="https://..." value="${escapeAttr(cat.image || "")}" />
-                  ${
-                    cat.image
-                      ? `<img class="banner-preview" src="${escapeAttr(cat.image)}" alt="${escapeAttr(cat.label)}" />`
-                      : ""
-                  }
-                </div>
-              </div>
-            `
-          )
-          .join("");
-
-        categoryList.querySelectorAll("input").forEach((el) => {
-          el.addEventListener("input", () => {
-            const idx = Number(el.dataset.index);
-            const field = el.dataset.catField;
-            if (!categories[idx]) return;
-            if (field === "image" && !el.value.trim()) {
-              delete categories[idx].image;
-            } else {
-              categories[idx][field] = el.value;
-            }
-            setDirty(true);
-            if (field === "label") {
-              const title = el.closest(".editor-item").querySelector(".editor-item-title");
-              if (title) title.textContent = el.value || "New Category";
-              renderCategoryFilter();
-            }
-          });
-        });
-
-        categoryList.querySelectorAll('[data-action="delete-cat"]').forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.index);
-            const cat = categories[idx];
-            if (!cat) return;
-            const used = items.filter((i) => i.category === cat.id).length;
-            if (used > 0) {
-              alert(`Cannot delete "${cat.label}" because it still has ${used} item(s). Move or delete those items first.`);
-              return;
-            }
-            if (!confirm(`Delete category "${cat.label}"?`)) return;
-            categories.splice(idx, 1);
-            if (activeFilter === cat.id) activeFilter = "all";
-            setDirty(true);
-            renderAll();
-          });
+        list.querySelectorAll("[data-edit-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => openCatModal(Number(btn.dataset.editCat)));
         });
       }
 
       function renderAll() {
-        renderCategoryFilter();
-        renderItems();
-        renderCategories();
+        renderCatFilterTabs();
+        renderItemList();
+        renderCategoryList();
       }
 
-      async function unlockWithToken(pat, remember) {
+      function setDietButtons(diet) {
+        editingDiet = diet;
+        document.querySelectorAll(".diet-choice button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.diet === diet);
+        });
+      }
+
+      function openItemModal(idx) {
+        editingItemIndex = idx;
+        const isNew = idx === -1;
+        $("itemModalTitle").textContent = isNew ? "Add New Item" : "Edit Item";
+        $("deleteItemBtn").classList.toggle("hidden", isNew);
+
+        $("fCategory").innerHTML = categories
+          .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.label)}</option>`)
+          .join("");
+
+        if (isNew) {
+          $("fName").value = "";
+          $("fPrice").value = "";
+          $("fCategory").value = activeFilter !== "all" ? activeFilter : categories[0]?.id || "";
+          $("fDesc").value = "";
+          $("fTag").value = "";
+          setDietButtons("veg");
+        } else {
+          const item = items[idx];
+          $("fName").value = item.name || "";
+          $("fPrice").value = item.price ?? "";
+          $("fCategory").value = item.category || categories[0]?.id || "";
+          $("fDesc").value = item.description || "";
+          $("fTag").value = item.tag || "";
+          setDietButtons(item.diet === "non-veg" ? "non-veg" : "veg");
+        }
+
+        itemModal.classList.remove("hidden");
+        setTimeout(() => $("fName").focus(), 50);
+      }
+
+      function openCatModal(idx) {
+        editingCatIndex = idx;
+        const isNew = idx === -1;
+        $("catModalTitle").textContent = isNew ? "Add Category" : "Edit Category";
+        $("deleteCatBtn").classList.toggle("hidden", isNew);
+
+        if (isNew) {
+          $("cLabel").value = "";
+          $("cSubtitle").value = "";
+          $("cImage").value = "";
+        } else {
+          const cat = categories[idx];
+          $("cLabel").value = cat.label || "";
+          $("cSubtitle").value = cat.subtitle || "";
+          $("cImage").value = cat.image || "";
+        }
+        updateBannerPreview();
+        catModal.classList.remove("hidden");
+      }
+
+      function updateBannerPreview() {
+        const url = $("cImage").value.trim();
+        const img = $("cPreview");
+        if (url) {
+          img.src = url;
+          img.classList.remove("hidden");
+        } else {
+          img.classList.add("hidden");
+        }
+      }
+
+      // Wire events
+      $("itemForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const updated = {
+          category: $("fCategory").value,
+          name: $("fName").value.trim(),
+          description: $("fDesc").value.trim(),
+          price: Number($("fPrice").value) || 0,
+          diet: editingDiet,
+        };
+        const tag = $("fTag").value.trim();
+        if (tag) updated.tag = tag;
+
+        if (editingItemIndex === -1) items.unshift(updated);
+        else items[editingItemIndex] = updated;
+
+        markChanged(false);
+        itemModal.classList.add("hidden");
+        renderAll();
+      });
+
+      $("deleteItemBtn").addEventListener("click", () => {
+        if (editingItemIndex === -1) return;
+        const name = items[editingItemIndex]?.name || "this item";
+        if (!confirm(`Delete "${name}" from the menu?`)) return;
+        items.splice(editingItemIndex, 1);
+        markChanged(false);
+        itemModal.classList.add("hidden");
+        renderAll();
+      });
+
+      $("catForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const label = $("cLabel").value.trim();
+        const subtitle = $("cSubtitle").value.trim();
+        const image = $("cImage").value.trim();
+
+        if (editingCatIndex === -1) {
+          const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `cat-${Date.now()}`;
+          const newCat = { id, label, subtitle };
+          if (image) newCat.image = image;
+          categories.push(newCat);
+        } else {
+          categories[editingCatIndex].label = label;
+          categories[editingCatIndex].subtitle = subtitle;
+          if (image) categories[editingCatIndex].image = image;
+          else delete categories[editingCatIndex].image;
+        }
+
+        markChanged(false);
+        catModal.classList.add("hidden");
+        renderAll();
+      });
+
+      $("deleteCatBtn").addEventListener("click", () => {
+        if (editingCatIndex === -1) return;
+        const cat = categories[editingCatIndex];
+        const count = items.filter((i) => i.category === cat.id).length;
+        if (count > 0) {
+          alert(`Move or delete the ${count} item(s) inside "${cat.label}" first.`);
+          return;
+        }
+        if (!confirm(`Delete category "${cat.label}"?`)) return;
+        categories.splice(editingCatIndex, 1);
+        if (activeFilter === cat.id) activeFilter = "all";
+        markChanged(false);
+        catModal.classList.add("hidden");
+        renderAll();
+      });
+
+      $("cImage").addEventListener("input", updateBannerPreview);
+      $("closeItemModal").addEventListener("click", () => itemModal.classList.add("hidden"));
+      $("closeCatModal").addEventListener("click", () => catModal.classList.add("hidden"));
+      itemModal.addEventListener("click", (e) => { if (e.target === itemModal) itemModal.classList.add("hidden"); });
+      catModal.addEventListener("click", (e) => { if (e.target === catModal) catModal.classList.add("hidden"); });
+
+      document.querySelectorAll(".diet-choice button").forEach((b) => {
+        b.addEventListener("click", () => setDietButtons(b.dataset.diet));
+      });
+      document.querySelectorAll(".tag-chips .chip").forEach((c) => {
+        c.addEventListener("click", () => { $("fTag").value = c.dataset.tag; });
+      });
+
+      $("addItemBtn").addEventListener("click", () => openItemModal(-1));
+      $("addCategoryBtn").addEventListener("click", () => openCatModal(-1));
+      $("itemSearch").addEventListener("input", (e) => { searchText = e.target.value; renderItemList(); });
+      publishBtn.addEventListener("click", publishMenu);
+
+      $("tabItems").addEventListener("click", () => {
+        $("tabItems").classList.add("active");
+        $("tabCategories").classList.remove("active");
+        $("itemsPanel").classList.remove("hidden");
+        $("categoriesPanel").classList.add("hidden");
+      });
+
+      $("tabCategories").addEventListener("click", () => {
+        $("tabCategories").classList.add("active");
+        $("tabItems").classList.remove("active");
+        $("categoriesPanel").classList.remove("hidden");
+        $("itemsPanel").classList.add("hidden");
+      });
+
+      async function unlock(pat, remember) {
         token = pat.trim();
         hideStatus(authStatus);
-        unlockBtn.disabled = true;
-        unlockBtn.textContent = "Verifying...";
-
+        $("unlockBtn").disabled = true;
+        $("unlockBtn").textContent = "Opening...";
         try {
           await fetchMenuFile();
           sessionStorage.setItem(TOKEN_KEY, token);
@@ -778,95 +1079,37 @@
           editorView.classList.remove("hidden");
         } catch (err) {
           token = "";
-          showStatus(authStatus, `Could not unlock: ${escapeAttr(err.message)}`, "err");
+          showStatus(authStatus, `Could not open: ${escapeHtml(err.message)}`, "err");
         } finally {
-          unlockBtn.disabled = false;
-          unlockBtn.textContent = "Unlock Menu Editor";
+          $("unlockBtn").disabled = false;
+          $("unlockBtn").textContent = "Open Menu Editor";
         }
       }
 
-      authForm.addEventListener("submit", (e) => {
+      $("authForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        unlockWithToken(tokenInput.value, rememberToken.checked);
+        unlock($("tokenInput").value, $("rememberToken").checked);
       });
 
-      reloadBtn.addEventListener("click", async () => {
-        if (isDirty && !confirm("Discard unsaved changes and reload from GitHub?")) return;
-        hideStatus(editorStatus);
-        try {
-          await fetchMenuFile();
-          showStatus(editorStatus, "Reloaded latest menu from GitHub.", "ok");
-        } catch (err) {
-          showStatus(editorStatus, `Reload failed: ${escapeAttr(err.message)}`, "err");
-        }
-      });
-
-      logoutBtn.addEventListener("click", () => {
-        if (isDirty && !confirm("You have unsaved changes. Lock editor anyway?")) return;
+      $("logoutBtn").addEventListener("click", () => {
+        if (changeCount > 0 && !confirm("You have unsaved changes. Lock anyway?")) return;
         token = "";
         sessionStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(TOKEN_KEY);
-        tokenInput.value = "";
+        $("tokenInput").value = "";
         editorView.classList.add("hidden");
         authView.classList.remove("hidden");
       });
 
-      tabItems.addEventListener("click", () => {
-        tabItems.classList.add("active");
-        tabCategories.classList.remove("active");
-        itemsPanel.classList.remove("hidden");
-        categoriesPanel.classList.add("hidden");
-      });
-
-      tabCategories.addEventListener("click", () => {
-        tabCategories.classList.add("active");
-        tabItems.classList.remove("active");
-        categoriesPanel.classList.remove("hidden");
-        itemsPanel.classList.add("hidden");
-      });
-
-      addItemBtn.addEventListener("click", () => {
-        const defaultCat =
-          activeFilter !== "all" ? activeFilter : categories[0]?.id || "pour-house";
-        items.unshift({
-          category: defaultCat,
-          name: "New Item",
-          description: "",
-          price: 0,
-          diet: "veg",
-        });
-        setDirty(true);
-        renderCategoryFilter();
-        renderItems();
-      });
-
-      addCategoryBtn.addEventListener("click", () => {
-        const id = `category-${Date.now().toString(36)}`;
-        categories.push({
-          id,
-          label: "New Category",
-          subtitle: "",
-          image: "",
-        });
-        setDirty(true);
-        renderAll();
-      });
-
-      publishBtn.addEventListener("click", publishMenuFile);
-
       window.addEventListener("beforeunload", (e) => {
-        if (isDirty) {
+        if (changeCount > 0) {
           e.preventDefault();
           e.returnValue = "";
         }
       });
 
-      // Auto-unlock if token is saved in session/local storage
       const saved = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
-      if (saved) {
-        rememberToken.checked = Boolean(localStorage.getItem(TOKEN_KEY));
-        unlockWithToken(saved, rememberToken.checked);
-      }
+      if (saved) unlock(saved, Boolean(localStorage.getItem(TOKEN_KEY)));
     })();
   </script>
 </body>
