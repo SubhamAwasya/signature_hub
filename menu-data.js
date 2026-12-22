@@ -1,8 +1,6 @@
 /**
  * Signature HUB — Editable Menu Data
- *
- * Edit item names, descriptions, prices (in INR), veg/non-veg status,
- * and optional tags right here or via /admin.html.
+ * Managed via /admin.html
  */
 
 const MENU_CATEGORIES = [
@@ -39,7 +37,8 @@ const MENU_ITEMS = [
     "description": "House bourbon, aromatic bitters, demerara syrup, orange peel smoke.",
     "price": 599,
     "diet": "veg",
-    "tag": "Signature"
+    "tag": "Signature",
+    "image": "./images/signature-hub-smoked-old-fashioned-mxyh0vu5.jpg"
   },
   {
     "category": "pour-house",
