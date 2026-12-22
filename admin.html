@@ -698,6 +698,18 @@
       let editingItemIndex = -1;
       let editingDiet = "veg";
       let editingCatIndex = -1;
+      const uploadedPreviews = {};
+
+      function resolvePreviewUrl(url) {
+        if (!url) return "";
+        if (uploadedPreviews[url]) return uploadedPreviews[url];
+        return url;
+      }
+
+      function rawFallbackUrl(url) {
+        if (!url || !url.startsWith("./")) return "";
+        return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${url.slice(2)}`;
+      }
 
       const $ = (id) => document.getElementById(id);
       const authView = $("authView");
@@ -854,8 +866,10 @@
             const badge = item.diet === "non-veg" ? "non-veg" : "veg";
             const meta = [getCategoryLabel(item.category), item.tag].filter(Boolean).join(" · ");
             const imgUrl = item.image || categories.find((c) => c.id === item.category)?.image || "";
-            const thumb = imgUrl
-              ? `<img class="cat-thumb" src="${escapeHtml(imgUrl)}" alt="" />`
+            const src = resolvePreviewUrl(imgUrl);
+            const fallback = rawFallbackUrl(imgUrl);
+            const thumb = src
+              ? `<img class="cat-thumb" src="${escapeHtml(src)}" ${fallback ? `onerror="if(this.dataset.tried)return;this.dataset.tried=1;this.src='${escapeHtml(fallback)}';"` : ""} alt="" />`
               : `<div class="cat-thumb"></div>`;
             return `
               <button type="button" class="item-row" data-edit-item="${idx}">
@@ -1129,7 +1143,9 @@
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.message || `Upload failed (${res.status})`);
 
-          targetInput.value = `./${repoPath}`;
+          const relUrl = `./${repoPath}`;
+          uploadedPreviews[relUrl] = dataUrl;
+          targetInput.value = relUrl;
           previewEl.src = dataUrl;
           previewEl.classList.remove("hidden");
           hintEl.textContent = `Uploaded! Saved as ${repoPath}. Click Done, then Save & Publish.`;
