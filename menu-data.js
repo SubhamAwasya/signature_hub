@@ -37,8 +37,7 @@ const MENU_ITEMS = [
     "description": "House bourbon, aromatic bitters, demerara syrup, orange peel smoke.",
     "price": 599,
     "diet": "veg",
-    "tag": "Signature",
-    "image": "./images/signature-hub-smoked-old-fashioned-mxyh0vu5.jpg"
+    "tag": "Signature"
   },
   {
     "category": "pour-house",
