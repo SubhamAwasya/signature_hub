@@ -96,6 +96,31 @@
     <button type="button" class="reset-btn" id="resetFiltersBtn">Reset Filters</button>
   </section>
 
+  <!-- Item Detail Modal (view-only, matches modern menu card tap UX) -->
+  <div class="detail-backdrop hidden" id="itemDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="detail-sheet">
+      <div class="detail-hero">
+        <img id="detailImage" src="" alt="" />
+        <button type="button" class="detail-close" id="detailCloseBtn" aria-label="Close details">
+          &times;
+        </button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-top-row">
+          <span class="diet-badge veg" id="detailDietBadge"></span>
+          <span class="detail-category" id="detailCategory"></span>
+          <span class="item-tag hidden" id="detailTag"></span>
+        </div>
+        <h2 class="detail-name" id="detailName"></h2>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="detail-price-row">
+          <span class="detail-price-label">Price</span>
+          <span class="detail-price" id="detailPrice"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
