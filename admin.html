@@ -607,6 +607,12 @@
         </div>
 
         <div class="field">
+          <label for="fImage">Item Image Link (URL, optional)</label>
+          <input id="fImage" type="url" placeholder="https://... (uses category photo if blank)" />
+          <img id="fPreview" class="banner-preview hidden" alt="Item preview" />
+        </div>
+
+        <div class="field">
           <label for="fTag">Badge / Tag (optional)</label>
           <input id="fTag" type="text" placeholder="Leave blank for none" />
           <div class="tag-chips">
@@ -833,10 +839,15 @@
           .map(({ item, idx }) => {
             const badge = item.diet === "non-veg" ? "non-veg" : "veg";
             const meta = [getCategoryLabel(item.category), item.tag].filter(Boolean).join(" · ");
+            const imgUrl = item.image || categories.find((c) => c.id === item.category)?.image || "";
+            const thumb = imgUrl
+              ? `<img class="cat-thumb" src="${escapeHtml(imgUrl)}" alt="" />`
+              : `<div class="cat-thumb"></div>`;
             return `
               <button type="button" class="item-row" data-edit-item="${idx}">
-                <div class="row-left">
-                  <span class="diet-badge ${badge}"></span>
+                <div class="row-left" style="align-items:center;">
+                  ${thumb}
+                  <span class="diet-badge ${badge}" style="margin-top:0;"></span>
                   <div class="row-info">
                     <div class="row-name">${escapeHtml(item.name)}</div>
                     <div class="row-meta">${escapeHtml(meta)}</div>
@@ -916,6 +927,7 @@
           $("fPrice").value = "";
           $("fCategory").value = activeFilter !== "all" ? activeFilter : categories[0]?.id || "";
           $("fDesc").value = "";
+          $("fImage").value = "";
           $("fTag").value = "";
           setDietButtons("veg");
         } else {
@@ -924,9 +936,11 @@
           $("fPrice").value = item.price ?? "";
           $("fCategory").value = item.category || categories[0]?.id || "";
           $("fDesc").value = item.description || "";
+          $("fImage").value = item.image || "";
           $("fTag").value = item.tag || "";
           setDietButtons(item.diet === "non-veg" ? "non-veg" : "veg");
         }
+        updateItemPreview();
 
         itemModal.classList.remove("hidden");
         setTimeout(() => $("fName").focus(), 50);
@@ -952,6 +966,17 @@
         catModal.classList.remove("hidden");
       }
 
+      function updateItemPreview() {
+        const url = $("fImage").value.trim();
+        const img = $("fPreview");
+        if (url) {
+          img.src = url;
+          img.classList.remove("hidden");
+        } else {
+          img.classList.add("hidden");
+        }
+      }
+
       function updateBannerPreview() {
         const url = $("cImage").value.trim();
         const img = $("cPreview");
@@ -975,6 +1000,8 @@
         };
         const tag = $("fTag").value.trim();
         if (tag) updated.tag = tag;
+        const image = $("fImage").value.trim();
+        if (image) updated.image = image;
 
         if (editingItemIndex === -1) items.unshift(updated);
         else items[editingItemIndex] = updated;
@@ -1033,6 +1060,7 @@
         renderAll();
       });
 
+      $("fImage").addEventListener("input", updateItemPreview);
       $("cImage").addEventListener("input", updateBannerPreview);
       $("closeItemModal").addEventListener("click", () => itemModal.classList.add("hidden"));
       $("closeCatModal").addEventListener("click", () => catModal.classList.add("hidden"));
