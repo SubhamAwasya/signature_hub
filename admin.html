@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0c0a" />
+  <title>Menu Editor — Signature HUB</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    .admin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .auth-box {
+      max-width: 480px;
+      margin: 48px auto;
+      border-color: var(--border-gold);
+    }
+
+    .auth-box h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .auth-box p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--border-gold);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-gold);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #110f0a;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      color: #ff7c7c;
+      border-color: rgba(201, 59, 59, 0.35);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(201, 59, 59, 0.15);
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-topbar h1 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .admin-topbar .sub {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-bar {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .status-bar.ok {
+      border-color: rgba(46, 158, 75, 0.45);
+      background: rgba(46, 158, 75, 0.12);
+      color: #a9e5b8;
+    }
+
+    .status-bar.err {
+      border-color: rgba(201, 59, 59, 0.45);
+      background: rgba(201, 59, 59, 0.12);
+      color: #ffb0b0;
+    }
+
+    .status-bar a {
+      color: var(--gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .editor-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .editor-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .editor-item-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .banner-preview {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-top: 6px;
+    }
+
+    .publish-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(12, 11, 9, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-gold);
+      padding: 12px 16px;
+    }
+
+    .publish-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .publish-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .dirty-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="admin-wrap">
+    <!-- Unlock Screen -->
+    <section class="admin-card auth-box" id="authView">
+      <h1>Signature HUB Editor</h1>
+      <p>
+        Enter your GitHub Fine-grained Personal Access Token (scoped to
+        <strong>SubhamAwasya/signature_hub</strong> with <strong>Contents: Read &amp; Write</strong>).
+        Nothing is stored in the repo code.
+      </p>
+
+      <div id="authStatus" class="status-bar err hidden"></div>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="tokenInput">GitHub Personal Access Token</label>
+          <input
+            id="tokenInput"
+            type="password"
+            placeholder="github_pat_..."
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="rememberToken" />
+          Remember token on this device (localStorage)
+        </label>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="unlockBtn">
+          Unlock Menu Editor
+        </button>
+      </form>
+    </section>
+
+    <!-- Editor Screen -->
+    <section id="editorView" class="hidden">
+      <div class="admin-topbar">
+        <div>
+          <h1>Signature HUB — Menu Editor</h1>
+          <div class="sub">Direct GitHub publish to <code>SubhamAwasya/signature_hub</code> (<code>main</code>)</div>
+        </div>
+        <div class="topbar-actions">
+          <a href="./" class="btn" style="text-decoration: none;">View Live Menu</a>
+          <button type="button" class="btn" id="reloadBtn">Reload</button>
+          <button type="button" class="btn btn-danger" id="logoutBtn">Lock</button>
+        </div>
+      </div>
+
+      <div id="editorStatus" class="status-bar hidden"></div>
+
+      <div class="mode-tabs">
+        <button type="button" class="tab-btn active" id="tabItems">Menu Items</button>
+        <button type="button" class="tab-btn" id="tabCategories">Categories &amp; Images</button>
+      </div>
+
+      <!-- Menu Items Panel -->
+      <div id="itemsPanel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div class="category-tabs" id="adminCategoryFilter" style="padding-bottom:0;"></div>
+          <button type="button" class="btn btn-primary" id="addItemBtn">+ Add Item</button>
+        </div>
+        <div class="item-list" id="itemList"></div>
+      </div>
+
+      <!-- Categories Panel -->
+      <div id="categoriesPanel" class="hidden">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+          <button type="button" class="btn btn-primary" id="addCategoryBtn">+ Add Category</button>
+        </div>
+        <div class="item-list" id="categoryList"></div>
+      </div>
+
+      <!-- Fixed Publish Bar -->
+      <div class="publish-bar">
+        <div class="publish-bar-inner">
+          <div class="publish-hint" id="dirtyIndicator">No unsaved changes</div>
+          <button type="button" class="btn btn-primary" id="publishBtn" disabled>
+            Save &amp; Publish to GitHub
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const OWNER = "SubhamAwasya";
+      const REPO = "signature_hub";
+      const BRANCH = "main";
+      const FILE_PATH = "menu-data.js";
+      const TOKEN_KEY = "sh_gh_token";
+
+      let token = "";
+      let fileSha = "";
+      let categories = [];
+      let items = [];
+      let activeFilter = "all";
+      let isDirty = false;
+
+      const authView = document.getElementById("authView");
+      const editorView = document.getElementById("editorView");
+      const authForm = document.getElementById("authForm");
+      const tokenInput = document.getElementById("tokenInput");
+      const rememberToken = document.getElementById("rememberToken");
+      const authStatus = document.getElementById("authStatus");
+      const unlockBtn = document.getElementById("unlockBtn");
+
+      const editorStatus = document.getElementById("editorStatus");
+      const reloadBtn = document.getElementById("reloadBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const tabItems = document.getElementById("tabItems");
+      const tabCategories = document.getElementById("tabCategories");
+      const itemsPanel = document.getElementById("itemsPanel");
+      const categoriesPanel = document.getElementById("categoriesPanel");
+      const adminCategoryFilter = document.getElementById("adminCategoryFilter");
+      const itemList = document.getElementById("itemList");
+      const categoryList = document.getElementById("categoryList");
+      const addItemBtn = document.getElementById("addItemBtn");
+      const addCategoryBtn = document.getElementById("addCategoryBtn");
+      const publishBtn = document.getElementById("publishBtn");
+      const dirtyIndicator = document.getElementById("dirtyIndicator");
+
+      function showStatus(el, html, type) {
+        el.innerHTML = html;
+        el.className = `status-bar ${type || ""}`;
+        el.classList.remove("hidden");
+      }
+
+      function hideStatus(el) {
+        el.classList.add("hidden");
+      }
+
+      function setDirty(dirty) {
+        isDirty = dirty;
+        publishBtn.disabled = !dirty;
+        dirtyIndicator.innerHTML = dirty
+          ? '<span class="dirty-dot"></span>Unsaved changes — click Save &amp; Publish to go live'
+          : "All changes published";
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const binary = atob(b64.replace(/\s/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function escapeAttr(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function parseMenuData(source) {
+        const fn = new Function(
+          `${source}\nreturn { MENU_CATEGORIES, MENU_ITEMS };`
+        );
+        const result = fn();
+        if (!Array.isArray(result.MENU_CATEGORIES) || !Array.isArray(result.MENU_ITEMS)) {
+          throw new Error("menu-data.js does not export valid MENU_CATEGORIES / MENU_ITEMS.");
+        }
+        return result;
+      }
+
+      function serializeMenuData() {
+        const header = `/**
+ * Signature HUB — Editable Menu Data
+ *
+ * Edit item names, descriptions, prices (in INR), veg/non-veg status,
+ * and optional tags right here or via /admin.html.
+ */
+
+`;
+        return (
+          header +
+          `const MENU_CATEGORIES = ${JSON.stringify(categories, null, 2)};\n\n` +
+          `const MENU_ITEMS = ${JSON.stringify(items, null, 2)};\n`
+        );
+      }
+
+      async function fetchMenuFile() {
+        const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}&_=${Date.now()}`;
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+          },
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || `GitHub API error (${res.status})`);
+        }
+        const data = await res.json();
+        fileSha = data.sha;
+        const source = base64ToUtf8(data.content);
+        const parsed = parseMenuData(source);
+        categories = JSON.parse(JSON.stringify(parsed.MENU_CATEGORIES));
+        items = JSON.parse(JSON.stringify(parsed.MENU_ITEMS));
+        setDirty(false);
+        renderAll();
+      }
+
+      async function publishMenuFile() {
+        publishBtn.disabled = true;
+        publishBtn.textContent = "Publishing...";
+        hideStatus(editorStatus);
+
+        try {
+          const content = serializeMenuData();
+          const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+          const res = await fetch(url, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: `Update menu via admin panel (${new Date().toLocaleDateString("en-IN")})`,
+              content: utf8ToBase64(content),
+              sha: fileSha,
+              branch: BRANCH,
+            }),
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.message || `Publish failed (${res.status})`);
+          }
+
+          fileSha = data.content.sha;
+          setDirty(false);
+          const commitUrl = data.commit?.html_url;
+          showStatus(
+            editorStatus,
+            `Published! GitHub Pages will update your live menu in ~30–60 seconds.${
+              commitUrl ? ` <a href="${commitUrl}" target="_blank" rel="noopener">View commit</a>` : ""
+            }`,
+            "ok"
+          );
+        } catch (err) {
+          setDirty(true);
+          showStatus(editorStatus, `Publish error: ${escapeAttr(err.message)}`, "err");
+        } finally {
+          publishBtn.textContent = "Save & Publish to GitHub";
+          publishBtn.disabled = !isDirty;
+        }
+      }
+
+      function renderCategoryFilter() {
+        const allBtn = `<button type="button" class="tab-btn ${
+          activeFilter === "all" ? "active" : ""
+        }" data-cat="all">All (${items.length})</button>`;
+
+        const catBtns = categories
+          .map((cat) => {
+            const count = items.filter((i) => i.category === cat.id).length;
+            return `<button type="button" class="tab-btn ${
+              activeFilter === cat.id ? "active" : ""
+            }" data-cat="${escapeAttr(cat.id)}">${escapeAttr(cat.label)} (${count})</button>`;
+          })
+          .join("");
+
+        adminCategoryFilter.innerHTML = allBtn + catBtns;
+        adminCategoryFilter.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.cat;
+            renderCategoryFilter();
+            renderItems();
+          });
+        });
+      }
+
+      function renderItems() {
+        const catOptions = (selected) =>
+          categories
+            .map(
+              (c) =>
+                `<option value="${escapeAttr(c.id)}" ${
+                  c.id === selected ? "selected" : ""
+                }>${escapeAttr(c.label)}</option>`
+            )
+            .join("");
+
+        const html = items
+          .map((item, idx) => {
+            if (activeFilter !== "all" && item.category !== activeFilter) return "";
+            const badgeClass = item.diet === "non-veg" ? "non-veg" : "veg";
+            return `
+              <div class="editor-item" data-index="${idx}">
+                <div class="editor-item-head">
+                  <div class="editor-item-title">
+                    <span class="diet-badge ${badgeClass}"></span>
+                    <span>${escapeAttr(item.name || "New Item")}</span>
+                  </div>
+                  <button type="button" class="btn btn-danger" data-action="delete-item" data-index="${idx}">
+                    Delete
+                  </button>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label>Name</label>
+                    <input type="text" data-field="name" data-index="${idx}" value="${escapeAttr(item.name)}" />
+                  </div>
+                  <div class="field">
+                    <label>Price (&#8377;)</label>
+                    <input type="number" min="0" step="1" data-field="price" data-index="${idx}" value="${escapeAttr(item.price)}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Description</label>
+                  <textarea data-field="description" data-index="${idx}">${escapeAttr(item.description)}</textarea>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label>Category</label>
+                    <select data-field="category" data-index="${idx}">
+                      ${catOptions(item.category)}
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Diet</label>
+                    <select data-field="diet" data-index="${idx}">
+                      <option value="veg" ${item.diet === "veg" ? "selected" : ""}>Veg</option>
+                      <option value="non-veg" ${item.diet === "non-veg" ? "selected" : ""}>Non-Veg</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Tag (optional)</label>
+                    <input type="text" data-field="tag" data-index="${idx}" placeholder="e.g. Signature, Bestseller" value="${escapeAttr(item.tag || "")}" />
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        itemList.innerHTML = html || `<div class="admin-card" style="text-align:center;color:var(--text-muted);">No items in this category yet. Click <strong>+ Add Item</strong>.</div>`;
+
+        itemList.querySelectorAll("input, select, textarea").forEach((el) => {
+          el.addEventListener("input", () => {
+            const idx = Number(el.dataset.index);
+            const field = el.dataset.field;
+            if (!items[idx]) return;
+            if (field === "price") {
+              items[idx][field] = Number(el.value) || 0;
+            } else if (field === "tag") {
+              if (el.value.trim()) items[idx].tag = el.value.trim();
+              else delete items[idx].tag;
+            } else {
+              items[idx][field] = el.value;
+            }
+            setDirty(true);
+            if (field === "name" || field === "diet") {
+              const card = el.closest(".editor-item");
+              const titleSpan = card.querySelector(".editor-item-title span:last-child");
+              const badge = card.querySelector(".diet-badge");
+              if (titleSpan) titleSpan.textContent = items[idx].name || "New Item";
+              if (badge) badge.className = `diet-badge ${items[idx].diet === "non-veg" ? "non-veg" : "veg"}`;
+            }
+            if (field === "category") renderCategoryFilter();
+          });
+        });
+
+        itemList.querySelectorAll('[data-action="delete-item"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.index);
+            const name = items[idx]?.name || "this item";
+            if (!confirm(`Delete "${name}"?`)) return;
+            items.splice(idx, 1);
+            setDirty(true);
+            renderCategoryFilter();
+            renderItems();
+          });
+        });
+      }
+
+      function renderCategories() {
+        categoryList.innerHTML = categories
+          .map(
+            (cat, idx) => `
+              <div class="editor-item" data-cat-index="${idx}">
+                <div class="editor-item-head">
+                  <div class="editor-item-title">${escapeAttr(cat.label || "New Category")}</div>
+                  <button type="button" class="btn btn-danger" data-action="delete-cat" data-index="${idx}">
+                    Delete
+                  </button>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label>Category Label</label>
+                    <input type="text" data-cat-field="label" data-index="${idx}" value="${escapeAttr(cat.label)}" />
+                  </div>
+                  <div class="field">
+                    <label>Subtitle</label>
+                    <input type="text" data-cat-field="subtitle" data-index="${idx}" value="${escapeAttr(cat.subtitle || "")}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Banner Image URL</label>
+                  <input type="url" data-cat-field="image" data-index="${idx}" placeholder="https://..." value="${escapeAttr(cat.image || "")}" />
+                  ${
+                    cat.image
+                      ? `<img class="banner-preview" src="${escapeAttr(cat.image)}" alt="${escapeAttr(cat.label)}" />`
+                      : ""
+                  }
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        categoryList.querySelectorAll("input").forEach((el) => {
+          el.addEventListener("input", () => {
+            const idx = Number(el.dataset.index);
+            const field = el.dataset.catField;
+            if (!categories[idx]) return;
+            if (field === "image" && !el.value.trim()) {
+              delete categories[idx].image;
+            } else {
+              categories[idx][field] = el.value;
+            }
+            setDirty(true);
+            if (field === "label") {
+              const title = el.closest(".editor-item").querySelector(".editor-item-title");
+              if (title) title.textContent = el.value || "New Category";
+              renderCategoryFilter();
+            }
+          });
+        });
+
+        categoryList.querySelectorAll('[data-action="delete-cat"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.index);
+            const cat = categories[idx];
+            if (!cat) return;
+            const used = items.filter((i) => i.category === cat.id).length;
+            if (used > 0) {
+              alert(`Cannot delete "${cat.label}" because it still has ${used} item(s). Move or delete those items first.`);
+              return;
+            }
+            if (!confirm(`Delete category "${cat.label}"?`)) return;
+            categories.splice(idx, 1);
+            if (activeFilter === cat.id) activeFilter = "all";
+            setDirty(true);
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        renderCategoryFilter();
+        renderItems();
+        renderCategories();
+      }
+
+      async function unlockWithToken(pat, remember) {
+        token = pat.trim();
+        hideStatus(authStatus);
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "Verifying...";
+
+        try {
+          await fetchMenuFile();
+          sessionStorage.setItem(TOKEN_KEY, token);
+          if (remember) localStorage.setItem(TOKEN_KEY, token);
+          else localStorage.removeItem(TOKEN_KEY);
+          authView.classList.add("hidden");
+          editorView.classList.remove("hidden");
+        } catch (err) {
+          token = "";
+          showStatus(authStatus, `Could not unlock: ${escapeAttr(err.message)}`, "err");
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = "Unlock Menu Editor";
+        }
+      }
+
+      authForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        unlockWithToken(tokenInput.value, rememberToken.checked);
+      });
+
+      reloadBtn.addEventListener("click", async () => {
+        if (isDirty && !confirm("Discard unsaved changes and reload from GitHub?")) return;
+        hideStatus(editorStatus);
+        try {
+          await fetchMenuFile();
+          showStatus(editorStatus, "Reloaded latest menu from GitHub.", "ok");
+        } catch (err) {
+          showStatus(editorStatus, `Reload failed: ${escapeAttr(err.message)}`, "err");
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        if (isDirty && !confirm("You have unsaved changes. Lock editor anyway?")) return;
+        token = "";
+        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+        tokenInput.value = "";
+        editorView.classList.add("hidden");
+        authView.classList.remove("hidden");
+      });
+
+      tabItems.addEventListener("click", () => {
+        tabItems.classList.add("active");
+        tabCategories.classList.remove("active");
+        itemsPanel.classList.remove("hidden");
+        categoriesPanel.classList.add("hidden");
+      });
+
+      tabCategories.addEventListener("click", () => {
+        tabCategories.classList.add("active");
+        tabItems.classList.remove("active");
+        categoriesPanel.classList.remove("hidden");
+        itemsPanel.classList.add("hidden");
+      });
+
+      addItemBtn.addEventListener("click", () => {
+        const defaultCat =
+          activeFilter !== "all" ? activeFilter : categories[0]?.id || "pour-house";
+        items.unshift({
+          category: defaultCat,
+          name: "New Item",
+          description: "",
+          price: 0,
+          diet: "veg",
+        });
+        setDirty(true);
+        renderCategoryFilter();
+        renderItems();
+      });
+
+      addCategoryBtn.addEventListener("click", () => {
+        const id = `category-${Date.now().toString(36)}`;
+        categories.push({
+          id,
+          label: "New Category",
+          subtitle: "",
+          image: "",
+        });
+        setDirty(true);
+        renderAll();
+      });
+
+      publishBtn.addEventListener("click", publishMenuFile);
+
+      window.addEventListener("beforeunload", (e) => {
+        if (isDirty) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      // Auto-unlock if token is saved in session/local storage
+      const saved = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+      if (saved) {
+        rememberToken.checked = Boolean(localStorage.getItem(TOKEN_KEY));
+        unlockWithToken(saved, rememberToken.checked);
+      }
+    })();
+  </script>
+</body>
+</html>
