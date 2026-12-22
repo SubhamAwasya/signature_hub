@@ -44,8 +44,7 @@ const MENU_ITEMS = [
     "name": "Classic Whiskey Sour",
     "description": "Whiskey shaken with fresh lime juice, simple syrup & silky foam.",
     "price": 381,
-    "diet": "veg",
-    "image": "./images/classic-whiskey-sour-mxyh51fh.jpg"
+    "diet": "veg"
   },
   {
     "category": "pour-house",
@@ -53,8 +52,7 @@ const MENU_ITEMS = [
     "description": "Muddled fresh mint, lime wedges, sparkling soda & crushed ice.",
     "price": 180,
     "diet": "veg",
-    "tag": "Bestseller",
-    "image": "./images/virgin-mint-mojito-mxyh5w45.jpg"
+    "tag": "Bestseller"
   },
   {
     "category": "pour-house",
