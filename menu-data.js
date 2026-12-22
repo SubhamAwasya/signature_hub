@@ -37,7 +37,7 @@ const MENU_ITEMS = [
     "category": "pour-house",
     "name": "Signature Hub Smoked Old Fashioned",
     "description": "House bourbon, aromatic bitters, demerara syrup, orange peel smoke.",
-    "price": 450,
+    "price": 599,
     "diet": "veg",
     "tag": "Signature"
   },
