@@ -607,8 +607,15 @@
         </div>
 
         <div class="field">
-          <label for="fImage">Item Image Link (URL, optional)</label>
-          <input id="fImage" type="url" placeholder="https://... (uses category photo if blank)" />
+          <label for="fImage">Item Image (Upload or URL)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="fImage" type="text" placeholder="./images/... or https://..." style="flex:1;" />
+            <label class="btn btn-sm" style="margin:0; white-space:nowrap; cursor:pointer;">
+              Upload
+              <input id="fFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="fUploadHint" style="font-size:0.75rem; color:var(--text-dim);"></div>
           <img id="fPreview" class="banner-preview hidden" alt="Item preview" />
         </div>
 
@@ -650,8 +657,15 @@
           <input id="cSubtitle" type="text" placeholder="e.g. Cocktails & Coolers" />
         </div>
         <div class="field">
-          <label for="cImage">Banner Image Link (URL)</label>
-          <input id="cImage" type="url" placeholder="https://..." />
+          <label for="cImage">Banner Image (Upload or URL)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="cImage" type="text" placeholder="./images/... or https://..." style="flex:1;" />
+            <label class="btn btn-sm" style="margin:0; white-space:nowrap; cursor:pointer;">
+              Upload
+              <input id="cFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="cUploadHint" style="font-size:0.75rem; color:var(--text-dim);"></div>
           <img id="cPreview" class="banner-preview hidden" alt="Banner preview" />
         </div>
 
@@ -1058,6 +1072,82 @@
         markChanged(false);
         catModal.classList.add("hidden");
         renderAll();
+      });
+
+      function compressImageToBase64(file, maxWidth = 900, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Could not read image file."));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image file."));
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL("image/jpeg", quality);
+              resolve({ base64: dataUrl.split(",")[1], dataUrl });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadImageToGitHub(file, nameHint, targetInput, previewEl, hintEl) {
+        if (!file) return;
+        hintEl.textContent = "Optimizing & uploading photo...";
+        try {
+          const { base64, dataUrl } = await compressImageToBase64(file);
+          const slug = String(nameHint || "photo")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "") || "photo";
+          const fileName = `${slug}-${Date.now().toString(36)}.jpg`;
+          const repoPath = `images/${fileName}`;
+
+          const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${repoPath}`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              message: `Upload menu image ${fileName}`,
+              content: base64,
+              branch: BRANCH,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || `Upload failed (${res.status})`);
+
+          targetInput.value = `./${repoPath}`;
+          previewEl.src = dataUrl;
+          previewEl.classList.remove("hidden");
+          hintEl.textContent = `Uploaded! Saved as ${repoPath}. Click Done, then Save & Publish.`;
+        } catch (err) {
+          hintEl.textContent = `Upload error: ${err.message}`;
+        }
+      }
+
+      $("fFile").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        uploadImageToGitHub(file, $("fName").value || "item", $("fImage"), $("fPreview"), $("fUploadHint"));
+        e.target.value = "";
+      });
+
+      $("cFile").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        uploadImageToGitHub(file, $("cLabel").value || "category", $("cImage"), $("cPreview"), $("cUploadHint"));
+        e.target.value = "";
       });
 
       $("fImage").addEventListener("input", updateItemPreview);
